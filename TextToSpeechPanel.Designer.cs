@@ -64,6 +64,7 @@ partial class TextToSpeechPanel
         flowOptions.Controls.Add(lblRateValue);
         flowOptions.Dock = DockStyle.Fill;
         flowOptions.Name = "flowOptions";
+        flowOptions.WrapContents = false;
         //
         // lblVoice
         //
@@ -77,7 +78,7 @@ partial class TextToSpeechPanel
         cmbVoice.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbVoice.Margin = new Padding(3, 8, 12, 3);
         cmbVoice.Name = "cmbVoice";
-        cmbVoice.Size = new Size(200, 25);
+        cmbVoice.Size = new Size(180, 25);
         //
         // lblRate
         //
@@ -120,32 +121,33 @@ partial class TextToSpeechPanel
         flowButtons.Controls.Add(btnClear);
         flowButtons.Dock = DockStyle.Fill;
         flowButtons.Name = "flowButtons";
+        flowButtons.WrapContents = false;
         //
         // btnSpeak
         //
         btnSpeak.Name = "btnSpeak";
-        btnSpeak.Size = new Size(110, 34);
+        btnSpeak.Size = new Size(100, 34);
         btnSpeak.Text = "▶ Başlat";
         btnSpeak.Click += btnSpeak_Click;
         //
         // btnPause
         //
         btnPause.Name = "btnPause";
-        btnPause.Size = new Size(110, 34);
+        btnPause.Size = new Size(100, 34);
         btnPause.Text = "⏸ Duraklat";
         btnPause.Click += btnPause_Click;
         //
         // btnStop
         //
         btnStop.Name = "btnStop";
-        btnStop.Size = new Size(110, 34);
+        btnStop.Size = new Size(100, 34);
         btnStop.Text = "⏹ Durdur";
         btnStop.Click += btnStop_Click;
         //
         // btnClear
         //
         btnClear.Name = "btnClear";
-        btnClear.Size = new Size(110, 34);
+        btnClear.Size = new Size(100, 34);
         btnClear.Text = "🗑 Temizle";
         btnClear.Click += btnClear_Click;
         //

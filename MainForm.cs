@@ -15,6 +15,8 @@ public partial class MainForm : Form
 
     private void ttsPanel_StatusChanged(string text, Color color) => SetTtsStatus(text, color);
 
+    private void sttPanel_StatusChanged(string text, Color color) => SetSttStatus(text, color);
+
     private void SetTtsStatus(string text, Color color)
     {
         lblTtsStatus.Text = "🔊 Text-to-Speech: " + text;

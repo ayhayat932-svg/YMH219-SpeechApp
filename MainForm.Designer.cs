@@ -1,4 +1,4 @@
-﻿namespace YMH219_SpeechApp;
+namespace YMH219_SpeechApp;
 
 partial class MainForm
 {
@@ -21,6 +21,7 @@ partial class MainForm
         grpTts = new GroupBox();
         grpStt = new GroupBox();
         ttsPanel = new TextToSpeechPanel();
+        sttPanel = new SpeechToTextPanel();
         statusStrip = new StatusStrip();
         lblTtsStatus = new ToolStripStatusLabel();
         lblSttStatus = new ToolStripStatusLabel();
@@ -62,6 +63,7 @@ partial class MainForm
         //
         // grpStt
         //
+        grpStt.Controls.Add(sttPanel);
         grpStt.Dock = DockStyle.Fill;
         grpStt.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
         grpStt.Name = "grpStt";
@@ -69,6 +71,13 @@ partial class MainForm
         grpStt.TabIndex = 1;
         grpStt.TabStop = false;
         grpStt.Text = "Speech-to-Text (Konuşmayı Metne Dönüştür)";
+        //
+        // sttPanel
+        //
+        sttPanel.Dock = DockStyle.Fill;
+        sttPanel.Font = new Font("Segoe UI", 9.75F);
+        sttPanel.Name = "sttPanel";
+        sttPanel.StatusChanged += sttPanel_StatusChanged;
         //
         // statusStrip
         //
@@ -95,10 +104,10 @@ partial class MainForm
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1100, 620);
+        ClientSize = new Size(1150, 640);
         Controls.Add(layoutMain);
         Controls.Add(statusStrip);
-        MinimumSize = new Size(900, 520);
+        MinimumSize = new Size(1000, 560);
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "YMH219 Speech App - Konuşma / Metin Dönüştürücü";
@@ -118,4 +127,5 @@ partial class MainForm
     private ToolStripStatusLabel lblTtsStatus;
     private ToolStripStatusLabel lblSttStatus;
     private TextToSpeechPanel ttsPanel;
+    private SpeechToTextPanel sttPanel;
 }
