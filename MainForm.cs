@@ -2,20 +2,28 @@ namespace YMH219_SpeechApp;
 
 /// <summary>
 /// Ana pencere: solda Text-to-Speech, sağda Speech-to-Text bölümü bulunur.
-/// Alt kısımdaki durum çubuğu o anda hangi işlemin aktif olduğunu gösterir.
+/// Alt kısımdaki durum çubuğu her iki bölümde o anda hangi işlemin aktif olduğunu gösterir.
 /// </summary>
 public partial class MainForm : Form
 {
     public MainForm()
     {
         InitializeComponent();
-        SetStatus("Hazır", SystemColors.Control);
+        SetTtsStatus("Hazır", SystemColors.Control);
+        SetSttStatus("Hazır", SystemColors.Control);
     }
 
-    /// <summary>Durum çubuğundaki aktif işlem bilgisini günceller.</summary>
-    public void SetStatus(string text, Color color)
+    private void ttsPanel_StatusChanged(string text, Color color) => SetTtsStatus(text, color);
+
+    private void SetTtsStatus(string text, Color color)
     {
-        lblStatus.Text = "Aktif işlem: " + text;
-        lblStatus.BackColor = color;
+        lblTtsStatus.Text = "🔊 Text-to-Speech: " + text;
+        lblTtsStatus.BackColor = color;
+    }
+
+    private void SetSttStatus(string text, Color color)
+    {
+        lblSttStatus.Text = "🎤 Speech-to-Text: " + text;
+        lblSttStatus.BackColor = color;
     }
 }

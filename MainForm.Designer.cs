@@ -1,4 +1,4 @@
-namespace YMH219_SpeechApp;
+﻿namespace YMH219_SpeechApp;
 
 partial class MainForm
 {
@@ -20,8 +20,10 @@ partial class MainForm
         layoutMain = new TableLayoutPanel();
         grpTts = new GroupBox();
         grpStt = new GroupBox();
+        ttsPanel = new TextToSpeechPanel();
         statusStrip = new StatusStrip();
-        lblStatus = new ToolStripStatusLabel();
+        lblTtsStatus = new ToolStripStatusLabel();
+        lblSttStatus = new ToolStripStatusLabel();
         layoutMain.SuspendLayout();
         statusStrip.SuspendLayout();
         SuspendLayout();
@@ -42,6 +44,7 @@ partial class MainForm
         //
         // grpTts
         //
+        grpTts.Controls.Add(ttsPanel);
         grpTts.Dock = DockStyle.Fill;
         grpTts.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
         grpTts.Name = "grpTts";
@@ -49,6 +52,13 @@ partial class MainForm
         grpTts.TabIndex = 0;
         grpTts.TabStop = false;
         grpTts.Text = "Text-to-Speech (Metni Sesli Oku)";
+        //
+        // ttsPanel
+        //
+        ttsPanel.Dock = DockStyle.Fill;
+        ttsPanel.Font = new Font("Segoe UI", 9.75F);
+        ttsPanel.Name = "ttsPanel";
+        ttsPanel.StatusChanged += ttsPanel_StatusChanged;
         //
         // grpStt
         //
@@ -62,16 +72,24 @@ partial class MainForm
         //
         // statusStrip
         //
-        statusStrip.Items.AddRange(new ToolStripItem[] { lblStatus });
+        statusStrip.Items.AddRange(new ToolStripItem[] { lblTtsStatus, lblSttStatus });
         statusStrip.Name = "statusStrip";
         statusStrip.TabIndex = 1;
         //
-        // lblStatus
+        // lblTtsStatus
         //
-        lblStatus.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        lblStatus.Name = "lblStatus";
-        lblStatus.Spring = true;
-        lblStatus.TextAlign = ContentAlignment.MiddleLeft;
+        lblTtsStatus.BorderSides = ToolStripStatusLabelBorderSides.Right;
+        lblTtsStatus.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        lblTtsStatus.Name = "lblTtsStatus";
+        lblTtsStatus.Spring = true;
+        lblTtsStatus.TextAlign = ContentAlignment.MiddleLeft;
+        //
+        // lblSttStatus
+        //
+        lblSttStatus.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        lblSttStatus.Name = "lblSttStatus";
+        lblSttStatus.Spring = true;
+        lblSttStatus.TextAlign = ContentAlignment.MiddleLeft;
         //
         // MainForm
         //
@@ -97,5 +115,7 @@ partial class MainForm
     private GroupBox grpTts;
     private GroupBox grpStt;
     private StatusStrip statusStrip;
-    private ToolStripStatusLabel lblStatus;
+    private ToolStripStatusLabel lblTtsStatus;
+    private ToolStripStatusLabel lblSttStatus;
+    private TextToSpeechPanel ttsPanel;
 }
